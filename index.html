@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR + Interacción Cerebro Computadora</title>
+
+  <!-- Librería A-Frame para crear escenas 3D/VR -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Panel 2D flotante -->
+  <section id="panel">
+    <div class="panel-header">
+      <div>
+        <p class="etiqueta">Interacción Hombre Máquina</p>
+        <h1>Simulador VR + BCI</h1>
+      </div>
+      <span id="status" class="status off">Desconectado</span>
+    </div>
+
+    <p class="descripcion">
+      Este entorno simula una diadema EEG. La atención modifica el tamaño y la altura
+      de la esfera, la meditación se muestra en el panel y el parpadeo mueve al usuario.
+    </p>
+
+    <div class="dato">
+      <div class="fila">
+        <strong>Atención</strong>
+        <span id="attnValue">0%</span>
+      </div>
+      <div class="bar" id="attn">
+        <span></span>
+      </div>
+    </div>
+
+    <div class="dato">
+      <div class="fila">
+        <strong>Meditación</strong>
+        <span id="medValue">0%</span>
+      </div>
+      <div class="bar" id="med">
+        <span></span>
+      </div>
+    </div>
+
+    <div class="botones">
+      <button id="connectBtn">Conectar dispositivo</button>
+      <button id="blinkBtn">Simular parpadeo</button>
+      <button id="resetBtn">Reiniciar posición</button>
+    </div>
+
+    <p class="ayuda">
+      Usa <b>W, A, S, D</b> para moverte, el mouse para mirar y la tecla
+      <b>espacio</b> para simular un parpadeo.
+    </p>
+
+    <div id="eventLog">Esperando conexión...</div>
+  </section>
+
+  <!-- Escena VR -->
+  <a-scene
+    background="color: #101827"
+    renderer="antialias: true"
+    vr-mode-ui="enabled: true">
+
+    <!-- Cámara / usuario -->
+    <a-entity id="rig" position="0 1.6 4">
+      <a-camera wasd-controls look-controls>
+        <a-cursor
+          color="#ffffff"
+          fuse="false"
+          raycaster="objects: .interactive">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <!-- Luces -->
+    <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+    <a-entity light="type: directional; intensity: 0.9" position="2 5 3"></a-entity>
+
+    <!-- Piso -->
+    <a-plane
+      position="0 0 -3"
+      rotation="-90 0 0"
+      width="20"
+      height="20"
+      color="#1f2937">
+    </a-plane>
+
+    <!-- Objetos decorativos -->
+    <a-box
+      position="-3 0.5 -4"
+      color="#ef4444"
+      depth="1"
+      height="1"
+      width="1">
+    </a-box>
+
+    <a-box
+      position="3 0.5 -4"
+      color="#22c55e"
+      depth="1"
+      height="1"
+      width="1">
+    </a-box>
+
+    <a-cylinder
+      position="-4 0.7 -1"
+      radius="0.4"
+      height="1.4"
+      color="#f59e0b">
+    </a-cylinder>
+
+    <a-cylinder
+      position="4 0.7 -1"
+      radius="0.4"
+      height="1.4"
+      color="#8b5cf6">
+    </a-cylinder>
+
+    <!-- Esfera principal azul que reacciona a los datos simulados -->
+    <a-sphere
+      id="orb"
+      class="interactive"
+      position="0 1.5 -3"
+      radius="0.6"
+      color="#2a9df4"
+      animation="property: rotation; to: 0 360 0; dur: 8000; loop: true; easing: linear">
+    </a-sphere>
+
+    <!-- Anillo del parpadeo -->
+    <a-ring
+      id="pulse"
+      position="0 1.5 -3"
+      radius-inner="0.75"
+      radius-outer="0.9"
+      color="#ffffff"
+      material="transparent: true; opacity: 0.8"
+      visible="false">
+    </a-ring>
+
+    <!-- Texto 3D con datos -->
+    <a-text
+      id="hud3d"
+      value="Conecta el dispositivo"
+      position="-1.8 3 -3"
+      align="left"
+      color="#ffffff"
+      width="4">
+    </a-text>
+
+    <!-- Título dentro de la escena -->
+    <a-text
+      value="Entorno VR - Simulación BCI"
+      position="-2 0.1 -5"
+      align="left"
+      color="#e5e7eb"
+      width="5">
+    </a-text>
+
+    <!-- Nombre en el fondo de la pantalla -->
+    <a-text
+      value="Sarita Clemente Jordan"
+      position="0 2.6 -8"
+      align="center"
+      color="#38bdf8"
+      width="8"
+      material="transparent: true; opacity: 0.85">
+    </a-text>
+
+  </a-scene>
+
+</body>
+</html>
